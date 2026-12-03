@@ -385,8 +385,8 @@ function passo(d) {
   if ($("soMuda").checked) while (n > 0 && n < E.length - 1 && !muda[n]) n += d;
   ir(n);
 }
-// tempo na tela: 4 s por gol; quando a tabela muda, mais 4 s para ler
-const ESPERA = 4000, EXTRA = 4000;
+// tempo na tela: o mesmo para todo gol (4 s em 1x), qualquer que seja o horário real
+const ESPERA = 4000;
 let vel = 1;
 try { const v = parseFloat(localStorage.getItem("vel38")); if ([1, 1.5, 2].includes(v)) vel = v; } catch (e) {}
 function marcarVel() { document.querySelectorAll(".vel button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === vel))); }
@@ -405,7 +405,7 @@ function agendar() {
     passo(1);
     if (k >= E.length - 1) return parar();
     agendar();
-  }, (k === 0 ? 2500 : ESPERA + (muda[k] ? EXTRA : 0)) / vel);
+  }, ESPERA / vel);
 }
 botao(false);
 $("play").addEventListener("click", () => {
