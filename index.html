@@ -31,8 +31,8 @@ h1 em{font-style:normal;color:var(--roxo)}
 .redes{display:flex;gap:10px}.redes a{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;color:var(--texto-2)}
 .redes a:hover,.redes a:focus-visible{color:var(--roxo)}.redes svg{width:20px;height:20px;fill:currentColor}
 
-.relogio{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 22px;align-items:center;margin:22px 0 8px;padding:14px 0;border-top:3px solid var(--texto);border-bottom:1px solid var(--linha)}
-.hora{font-size:clamp(38px,5vw,56px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--roxo)}
+.relogio{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 22px;align-items:center;margin:16px 0 0;padding:10px 0;border-top:3px solid var(--texto);border-bottom:1px solid var(--linha)}
+.hora{font-size:clamp(34px,4.2vw,48px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--roxo)}
 .hora small{display:block;font-size:13px;font-weight:500;color:var(--texto-2);margin-top:6px;letter-spacing:0}
 .lance{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .lance .pl{display:flex;align-items:center;gap:8px;font-size:clamp(20px,2.4vw,28px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -43,8 +43,20 @@ h1 em{font-style:normal;color:var(--roxo)}
 .btn.pri{background:var(--texto);color:var(--fundo)}
 .btn:disabled{opacity:.35;cursor:default}
 .btn:focus-visible,input:focus-visible,.ev:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
-.trilho{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 18px}
-.trilho input[type=range]{flex:1 1 320px;accent-color:var(--roxo);height:28px}
+.trilho{display:flex;align-items:flex-end;gap:6px 18px;flex-wrap:wrap;margin:2px 0 16px}
+.linha-t{flex:1 1 520px;--t:16px}
+.marcas{position:relative;height:34px}
+.mc{position:absolute;bottom:0;transform:translateX(-50%);width:30px;height:34px;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}
+.mc img{width:22px;height:22px;object-fit:contain;transition:transform .2s,opacity .2s}
+.mc::after{content:"";width:5px;height:5px;border-radius:50%;background:transparent}
+.mc.muda::after{background:var(--roxo)}
+.mc.fut img{opacity:.35}
+.mc.atual img{transform:scale(1.35)}
+.mc:hover img,.mc:focus-visible img{transform:scale(1.35);opacity:1}
+.mc:focus-visible{outline:2px solid var(--roxo);outline-offset:1px}
+.fixo{background:var(--fundo)}
+@media (min-width:900px) and (min-height:700px){.fixo{position:sticky;top:0;z-index:5;box-shadow:0 1px 0 var(--linha)}}
+.trilho input[type=range]{width:100%;margin:0;accent-color:var(--roxo);height:24px;display:block}
 .trilho label{font-size:14px;color:var(--texto-2);display:flex;gap:6px;align-items:center;cursor:pointer;min-height:44px}
 .trilho input[type=checkbox]{accent-color:var(--roxo);width:18px;height:18px}
 
@@ -55,7 +67,7 @@ h2{font-size:18px;margin:0 0 4px;font-weight:700}.h2sub{color:var(--texto-2);fon
 .cab{font-size:12px;font-weight:700;color:var(--texto-2);height:28px;border-bottom:1px solid var(--texto)}
 .cab span:nth-child(n+4),.lin span:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
 .tab{position:relative;height:calc(20 * var(--h))}
-.tab{--h:32px}
+.tab{--h:30px}
 .lin{position:absolute;left:0;right:0;height:var(--h);border-bottom:1px solid var(--linha);transition:top .7s cubic-bezier(.3,.7,.2,1),background-color .4s;background:var(--fundo)}
 .lin::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:5px;background:transparent}
 .lin.z-grupos::before{background:var(--roxo)}.lin.z-pre::before{background:var(--pre)}
@@ -106,7 +118,8 @@ h2{font-size:18px;margin:0 0 4px;font-weight:700}.h2sub{color:var(--texto-2);fon
 .ie{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-right:2px}
 .kpi b .ie{width:.95em;height:.95em;vertical-align:-.1em;margin-right:8px}
 .kpi span .ie{width:24px;height:24px;vertical-align:-6px;margin:0 2px}
-.kpi .escs{display:flex;gap:8px;margin-top:6px}.kpi .escs img{width:30px;height:30px;object-fit:contain}
+.kpi b small{font-size:15px;font-weight:500;color:var(--texto-2);margin-left:10px;white-space:normal}
+.kpi .escs{display:flex;gap:8px;margin-top:2px}.kpi .escs img{width:30px;height:30px;object-fit:contain}
 .mini{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--texto);font-size:14px;white-space:nowrap}.mini img{width:22px;height:22px;object-fit:contain}
 .tweet{margin-top:18px}
 .tweet blockquote.twitter-tweet{margin:0;padding:14px 16px;border:1px solid var(--linha);border-left:3px solid var(--texto);font-size:15px}
@@ -183,6 +196,7 @@ table.crit{width:100%;border-collapse:collapse;font-size:15px}
   </header>
 
   <div class="vista" id="v-gol-a-gol">
+  <div class="fixo">
   <section class="relogio" aria-live="polite">
     <div class="hora" id="hora">21h34<small id="horaSub">bola rolando</small></div>
     <div class="lance" id="lance"></div>
@@ -193,14 +207,17 @@ table.crit{width:100%;border-collapse:collapse;font-size:15px}
     </div>
   </section>
   <div class="trilho">
-    <input type="range" id="slider" min="0" max="26" value="0" aria-label="Momento da rodada">
+    <div class="linha-t">
+      <div class="marcas" id="marcas" aria-label="Gols da rodada"></div>
+      <input type="range" id="slider" min="0" max="26" value="0" aria-label="Momento da rodada">
+    </div>
     <label><input type="checkbox" id="soMuda"> pular gols que não mudaram a tabela</label>
+  </div>
   </div>
 
   <div class="corpo">
     <section>
       <h2>Classificação naquele momento</h2>
-      <p class="h2sub">Como se os jogos acabassem ali. Desempate da CBF: pontos, vitórias, saldo, gols, confronto direto e cartões.</p>
       <div class="cab"><span>#</span><span></span><span>Clube</span><span>P</span><span>V</span><span>SG</span><span>GP</span><span></span></div>
       <div class="tab" id="tab"></div>
       <div class="leg">
@@ -308,6 +325,9 @@ for (const c of E[0].ordem) {
 }
 const sinal = n => n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0";
 
+// linha do tempo: escudo de quem marcou, na posição do gol no controle
+$("marcas").innerHTML = E.slice(1).map((e, i) => `<button class="mc${muda[i + 1] ? " muda" : ""}" type="button" data-k="${i + 1}" style="left:calc(var(--t) / 2 + (100% - var(--t)) * ${(i + 1) / (E.length - 1)})" title="${e.ev.hora} · ${e.ev.min} · ${e.ev.autor} (${N[e.ev.time]})" aria-label="${e.ev.hora}, gol de ${e.ev.autor}">${img(e.ev.time)}</button>`).join("");
+$("marcas").addEventListener("click", ev => { const b = ev.target.closest(".mc"); if (b) { parar(); ir(+b.dataset.k); } });
 // lista de gols
 $("eventos").innerHTML = E.slice(1).map((e, i) => {
   const v = e.ev, [h, a] = D.jogos[v.jogo];
@@ -321,6 +341,7 @@ function ir(n) {
   const animar = k > antes && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const e = E[k], v = e.ev, ant = E[Math.max(0, k - 1)];
   $("slider").value = k;
+  document.querySelectorAll(".mc").forEach(b => { const n = +b.dataset.k; b.classList.toggle("atual", n === k); b.classList.toggle("fut", n > k); });
   $("hora").innerHTML = `${v.hora}<small>${k === 0 ? "bola rolando nos 10 jogos" : "gol " + k + " de 26 · " + v.seg}</small>`;
   if (k === 0) {
     $("lance").innerHTML = `<div class="aut"><b>Tabela antes da rodada</b><span>Flamengo já campeão; Remo e Chapecoense já rebaixados</span></div>`;
@@ -501,7 +522,7 @@ const kpis = (alvo, xs) => $(alvo).innerHTML = xs.map(([n, t, d]) => `<div class
   const t8 = donos8.reduce((a, t) => a + t.fim - t.ini, 0);
   const santos7 = E.every(e => e.ordem[6] === "SAN");
   kpis("k-lib", [[dur(t8), "em que o 8º lugar valia pré-Libertadores, com o Grêmio no Z4", 1],
-    [String(donos8.length), `donos do 8º nesse tempo<span class="escs">${donos8.map(t => `<img src="${esc(t.c)}" alt="${N[t.c]}" title="${N[t.c]}">`).join("")}</span>`],
+    [`${donos8.length}<small>donos do 8º nesse tempo</small>`, `<span class="escs">${donos8.map(t => `<img src="${esc(t.c)}" alt="${N[t.c]}" title="${N[t.c]}">`).join("")}</span>`],
     [ie("BAH") + dur(tempoEm("BAH", z => z === "pre")), "na pré: o gol do Grêmio (23h04) mandou o Bahia para lá, e o de Kanu (23h10) o trouxe de volta aos grupos"],
     [santos7 ? ie("SAN") + "7º" : "—", "a noite toda, na pré-Libertadores"]]);
 }
@@ -519,7 +540,7 @@ const kpis = (alvo, xs) => $(alvo).innerHTML = xs.map(([n, t, d]) => `<div class
   kpis("k-sul", [["14º → 13º", "a última vaga da Sula subiu quando o Grêmio saiu do Z4, às 23h04", 1],
     [ie("MIR") + dur(tMir), "na Sula, até o gol do Grêmio tirá-lo de lá"],
     [ie("VIT") + dur(tVit), "na Sula, até o gol de Lescano"],
-    [String(finais.length), `vagas no fim<span class="escs">${finais.map(c => `<img src="${esc(c)}" alt="${N[c]}" title="${N[c]}">`).join("")}</span>`]]);
+    [`${finais.length}<small>vagas no fim</small>`, `<span class="escs">${finais.map(c => `<img src="${esc(c)}" alt="${N[c]}" title="${N[c]}">`).join("")}</span>`]]);
 }
 mostrar(location.hash.slice(1));
 }
